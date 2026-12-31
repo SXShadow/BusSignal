@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f4ed">
+  <title>BusSignal · Green Line</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="/" class="brand"><span aria-hidden="true" class="brand-mark"></span>BusSignal</a>
+      <nav aria-label="App views">
+        <button type="button" id="commuter-tab" aria-pressed="true">Arrivals</button>
+        <button type="button" id="driver-tab" aria-pressed="false">Driver simulator</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="route-name">Green Line <span>·</span> SIH25013</p>
+        <h1 id="page-title">Know when to go.</h1>
+        <p id="page-description">Check approaching buses and see when each one last reported its position.</p>
+      </div>
+      <div class="clock"><span>Demo clock</span><strong id="clock">—</strong><span>Simulated service</span></div>
+    </section>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <section class="dashboard" id="commuter-view" aria-label="Commuter view">
+      <section class="panel arrivals">
+        <div class="section-head">
+          <div><h2>Next arrivals</h2><p id="poll-status">Loading route…</p></div>
+          <button class="button secondary" type="button" id="refresh">Refresh</button>
+        </div>
+        <label for="stop">Your stop</label>
+        <select id="stop" disabled><option>Loading stops…</option></select>
+        <div id="arrival-list" aria-label="Bus arrival information"></div>
+      </section>
+      <section class="panel route">
+        <div class="section-head"><div><h2>Route map</h2><p id="direction">Railway Station → Civil Hospital</p></div></div>
+        <div id="route-line" class="route-line" aria-label="Route stops and last observed bus positions"></div>
+        <p class="map-note">Bus labels show the last reported position.</p>
+      </section>
+    </section>
+    <section class="panel" id="driver-view" aria-label="Driver simulator" hidden>
+      <div class="section-head">
+        <div><h2>Simulation controls</h2><p>Advancing time moves both buses. Paused buses keep moving without sending updates.</p></div>
+        <button class="button secondary" id="reset" type="button">Reset demo</button>
+      </div>
+      <div class="controls">
+        <button class="button" id="advance-30" type="button">Advance 30 seconds</button>
+        <button class="button" id="advance-120" type="button">Advance 2 minutes</button>
+      </div>
+      <div id="driver-list" class="driver-list"></div>
+    </section>
+  </main>
+</body>
+</html>

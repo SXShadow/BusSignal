@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ink: #13251e;
+  --muted: #4d6257;
+  --dark: #123b32;
+  --border: #d9e1d7;
+  --paper: #f3f4ed;
+  --mint: #dff1e0;
+  --yellow: #f6efac;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+button, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .55; }
+:focus-visible { outline: 3px solid #2e62bb; outline-offset: 3px; }
+.shell { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+.topbar { background: #fff; border-bottom: 1px solid var(--border); }
+.topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--dark); font-weight: 800; font-size: 1.23rem; letter-spacing: -.035em; }
+.brand-mark { background: var(--dark); width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; }
+.brand-mark::after { content: ""; width: 12px; height: 13px; border: 2px solid #cbe8ac; border-radius: 4px; box-shadow: inset 0 -4px #cbe8ac; }
+nav { display: flex; gap: 4px; }
+nav button { padding: 8px 12px; border: 0; border-radius: 9px; min-height: 40px; background: transparent; color: var(--muted); font-size: .89rem; font-weight: 690; }
+nav button[aria-pressed="true"] { color: var(--dark); background: var(--mint); }
+main { padding-block: 30px 48px; }
+.hero {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  background: radial-gradient(ellipse at 93% 16%, #316655, transparent 54%), var(--dark);
+  color: #fff; padding: clamp(24px, 5vw, 52px); border-radius: 22px; margin-bottom: 20px;
+}
+.route-name { color: #d8ecb1; font-weight: 750; font-size: .76rem; letter-spacing: .105em; text-transform: uppercase; margin: 0; }
+.route-name span { padding-inline: .18em; }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 7.1vw, 5rem); letter-spacing: -.06em; line-height: .99; margin: 12px 0; }
+.hero p:last-child { color: #e0eee7; margin: 0; line-height: 1.5; }
+.clock { border: 1px solid #80a898; padding: 13px 16px; border-radius: 13px; min-width: 142px; display: grid; gap: 4px; }
+.clock span { font-size: .76rem; color: #dbede4; }
+.clock strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(16px, 3vw, 26px); box-shadow: 0 10px 25px #25493609; }
+.section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 18px; }
+h2 { font-size: 1.25rem; margin: 0 0 5px; letter-spacing: -.025em; }
+.section-head p, .map-note { color: var(--muted); margin: 0; font-size: .86rem; line-height: 1.5; }
+.button { background: var(--dark); color: #fff; border: 1px solid transparent; border-radius: 9px; min-height: 40px; padding: 8px 12px; font-size: .84rem; font-weight: 700; }
+.button:hover { background: #285849; }
+.button.secondary { background: #f4f7f2; color: var(--dark); border-color: var(--border); }
+.button.secondary:hover { background: var(--mint); }
+label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
+select { min-height: 42px; width: 100%; border: 1px solid #9fb4a8; border-radius: 9px; background: #fff; color: var(--ink); padding: 7px 10px; }
+.arrival-row, .driver-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.arrival-row:last-child, .driver-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.bus-name { display: block; font-weight: 780; }
+.observation { display: block; color: var(--muted); font-size: .82rem; margin-top: 4px; line-height: 1.4; }
+.badge { display: inline-block; font-size: .81rem; font-weight: 750; background: var(--mint); color: var(--dark); border-radius: 999px; padding: 6px 10px; text-align: center; }
+.badge.warning { background: var(--yellow); color: #55430b; }
+.badge.dim { background: #e8eeea; color: #44584d; }
+.route-line { position: relative; margin: 13px 0; min-height: 272px; }
+.track { position: absolute; background: #5b927c; border-radius: 4px; width: 4px; left: 63px; top: 8px; bottom: 8px; }
+.route-stop, .route-bus { position: absolute; width: 100%; transform: translateY(-50%); display: flex; align-items: center; gap: 11px; min-height: 24px; }
+.route-stop { padding-left: 58px; font-size: .85rem; font-weight: 640; pointer-events: none; }
+.route-stop::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: white; border: 3px solid #568c75; flex-shrink: 0; box-sizing: border-box; }
+.route-stop.selected { font-weight: 800; color: var(--dark); }
+.route-stop.selected::before { background: #c6e3ae; border-color: var(--dark); }
+.route-bus { width: auto; left: 0; color: var(--dark); background: var(--mint); border-radius: 4px; padding: 4px 5px; font-size: .72rem; font-weight: 780; min-height: 20px; }
+.route-bus.warning { background: var(--yellow); }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.notice { background: var(--mint); border: 1px solid #b9d5c3; border-radius: 10px; padding: 10px 13px; margin: 0 0 14px; color: var(--dark); }
+.notice.error { background: #f8e9dc; color: #782e11; border-color: #e3c3ab; }
+@media (max-width: 740px) { .dashboard { grid-template-columns: 1fr; } }
+@media (max-width: 510px) {
+  .shell { width: calc(100% - 26px); }
+  .topbar-inner { min-height: 62px; }
+  .brand { font-size: 1.03rem; gap: 5px; }
+  .brand-mark { width: 24px; height: 24px; }
+  nav button { font-size: .77rem; padding-inline: 7px; }
+  main { padding-top: 15px; }
+  .hero { display: grid; gap: 15px; }
+  .clock { grid-template-columns: auto auto; min-width: 0; align-items: center; gap: 5px 10px; justify-self: start; padding: 7px 10px; }
+  .clock span:last-child { grid-column: 1 / -1; }
+  .driver-row { align-items: start; }
+}
